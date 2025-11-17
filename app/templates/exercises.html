@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Esercizi • Workout Tracker{% endblock %}
+{% block head_scripts %}
+<script defer src="{{ url_for('static', filename='js/exercises.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>Esercizi</h1>
+      <p class="muted">Libreria personale di movimenti da riutilizzare nei piani.</p>
+    </div>
+    <div class="page-toolbar">
+      <input type="search" id="exercise-search" placeholder="Cerca per nome, muscolo o attrezzatura">
+      <button class="btn ghost" id="exercise-new">Nuovo esercizio</button>
+    </div>
+  </header>
+  <div id="exercise-status" class="status-banner muted">Compila il form per aggiungere un esercizio.</div>
+  <div id="exercise-list" class="data-table"></div>
+</section>
+
+<section class="card">
+  <h2 id="exercise-form-title">Crea nuovo esercizio</h2>
+  <form id="exercise-form" class="stacked-form">
+    <input type="hidden" name="exercise_id">
+    <div class="field-row">
+      <label>Nome
+        <input type="text" name="name" required placeholder="Panca piana">
+      </label>
+      <label>Tipo
+        <select name="type" required>
+          <option value="weighted">Pesi esterni</option>
+          <option value="body_weight">Corpo libero</option>
+          <option value="stamina">Resistenza</option>
+        </select>
+      </label>
+      <label>Attrezzatura
+        <input type="text" name="equipment" placeholder="Bilanciere, manubri...">
+      </label>
+    </div>
+    <div class="field-row">
+      <label>Muscolo principale
+        <input type="text" name="primary_muscle" placeholder="Petto">
+      </label>
+      <label>Muscoli secondari
+        <input type="text" name="secondary_muscles" placeholder="Spalle, tricipiti">
+      </label>
+      <label>Difficoltà
+        <select name="difficulty">
+          <option value="">--</option>
+          <option value="beginner">Base</option>
+          <option value="intermediate">Intermedio</option>
+          <option value="advanced">Avanzato</option>
+        </select>
+      </label>
+    </div>
+    <div class="field-row">
+      <label>Video dimostrativo
+        <input type="url" name="video_url" placeholder="https://www.youtube.com/...">
+      </label>
+      <label>Recupero suggerito (sec)
+        <input type="number" min="0" name="default_rest_seconds" placeholder="90">
+      </label>
+      <label>Serie suggerite
+        <input type="number" min="1" name="default_sets" placeholder="4">
+      </label>
+      <label>Ripetizioni suggerite
+        <input type="number" min="1" name="default_reps" placeholder="8">
+      </label>
+    </div>
+    <label>Descrizione
+      <textarea name="description" rows="3" placeholder="Indicazioni o note di esecuzione"></textarea>
+    </label>
+    <div class="builder-actions">
+      <button type="button" class="btn ghost" id="exercise-cancel">Annulla</button>
+      <button type="submit" class="btn primary">Salva esercizio</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ session.title }} • Sessione{% endblock %}
+{% block head_scripts %}
+<script defer src="{{ url_for('static', filename='js/session_detail.js') }}"></script>
+{% endblock %}
+{% block content %}
+<div id="session-data" data-session='{{ session|tojson }}'></div>
+
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>{{ session.title }}</h1>
+      <p class="muted">Controlla ogni serie e aggiorna la sessione in tempo reale.</p>
+    </div>
+    <div class="page-toolbar" id="session-actions">
+      <a class="btn ghost" href="{{ url_for('main.sessions_page') }}">Storico sessioni</a>
+      <button class="btn ghost" data-action="resume">Riprendi</button>
+      <button class="btn primary" data-action="complete">Completa</button>
+    </div>
+  </header>
+  <dl class="plan-summary">
+    <div>
+      <dt>Stato</dt>
+      <dd><span class="status-pill {{ session.status }}">{{ session.status.replace('_', ' ') }}</span></dd>
+    </div>
+    <div>
+      <dt>Inizio</dt>
+      <dd>{{ session.started_at or '—' }}</dd>
+    </div>
+    <div>
+      <dt>Ultimo aggiornamento</dt>
+      <dd>{{ session.last_active_at or '—' }}</dd>
+    </div>
+    <div>
+      <dt>Note</dt>
+      <dd>{{ session.notes or '—' }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Esercizi</h2>
+  <div id="session-exercises"></div>
+  <form id="session-add-exercise" class="inline-form">
+    <input type="text" name="name" placeholder="Nome esercizio" required>
+    <select name="type" required>
+      <option value="weighted">Pesi</option>
+      <option value="body_weight">Corpo libero</option>
+      <option value="stamina">Resistenza</option>
+    </select>
+    <button class="btn ghost" type="submit">Aggiungi esercizio libero</button>
+  </form>
+</section>
+{% endblock %}

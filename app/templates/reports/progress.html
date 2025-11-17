@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <title>Report progressi • {{ user.full_name }}</title>
+    <style>
+      body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; margin: 2rem; background: #f7f8fb; color: #1f2331; }
+      h1, h2 { margin-bottom: 0.2rem; }
+      section { background: #fff; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 12px 25px rgba(15,23,42,0.08); }
+      .muted { color: #7b7f93; }
+      table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #eceff5; }
+      canvas { max-width: 100%; height: 260px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <section>
+      <h1>Report progressi</h1>
+      <p class="muted">Generato per {{ user.full_name }} il {{ generated_at.strftime('%d/%m/%Y %H:%M UTC') }}</p>
+    </section>
+
+    <section>
+      <h2>Peso corporeo</h2>
+      <canvas id="weightChart"></canvas>
+    </section>
+
+    <section>
+      <h2>Massimali registrati</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Esercizio</th>
+            <th>Record (kg)</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for pr in stats.prs %}
+          <tr>
+            <td>{{ pr.exercise }}</td>
+            <td>{{ "%.1f"|format(pr.max_weight) }}</td>
+            <td>{{ pr.recorded_at or "-" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Volume allenante</h2>
+      <canvas id="volumeChart"></canvas>
+    </section>
+
+    <script>
+      const stats = {{ stats|tojson }};
+      const ctxWeight = document.getElementById("weightChart");
+      const ctxVolume = document.getElementById("volumeChart");
+
+      const weightLabels = stats.body_weight.map(item => item.date);
+      const weightValues = stats.body_weight.map(item => item.weight);
+      new Chart(ctxWeight, {
+        type: "line",
+        data: {
+          labels: weightLabels,
+          datasets: [{
+            label: "Peso (kg)",
+            data: weightValues,
+            borderColor: "#2563eb",
+            backgroundColor: "rgba(37,99,235,0.2)",
+            tension: 0.35,
+            fill: true,
+          }]
+        },
+        options: { responsive: true, plugins: { legend: { display: false } } }
+      });
+
+      const volumeLabels = stats.volume.map(item => item.date);
+      const volumeValues = stats.volume.map(item => item.volume);
+      new Chart(ctxVolume, {
+        type: "bar",
+        data: {
+          labels: volumeLabels,
+          datasets: [{
+            label: "Volume totale (kg)",
+            data: volumeValues,
+            backgroundColor: "rgba(16,185,129,0.6)"
+          }]
+        }
+      });
+    </script>
+  </body>
+</html>

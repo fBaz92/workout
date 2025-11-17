@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Errore interno{% endblock %}
+{% block content %}
+<section class="card error-card">
+  <div class="error-illustration">
+    <span>500</span>
+  </div>
+  <h1>Qualcosa è andato storto</h1>
+  <p class="muted">
+    Il server ha avuto un problema mentre processava la tua richiesta. Riprova tra poco oppure torna alla dashboard.
+  </p>
+  <div class="builder-actions">
+    <a class="btn primary" href="{{ url_for('main.dashboard') }}">Riprova dalla dashboard</a>
+    <a class="btn ghost" href="{{ url_for('auth.logout') }}">Esci e rientra</a>
+  </div>
+</section>
+{% endblock %}

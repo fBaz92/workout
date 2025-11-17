@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Oops! Pagina non trovata{% endblock %}
+{% block content %}
+<section class="card error-card">
+  <div class="error-illustration">
+    <span>404</span>
+  </div>
+  <h1>Hai fatto un passo fuori percorso</h1>
+  <p class="muted">
+    La pagina che stai cercando non esiste più oppure l’hai raggiunta con un link sbagliato.
+    Torna alla dashboard e riprendi il tuo allenamento digitale.
+  </p>
+  <div class="builder-actions">
+    <a class="btn primary" href="{{ url_for('main.dashboard') }}">Vai alla dashboard</a>
+    <a class="btn ghost" href="{{ url_for('main.plans_page') }}">Gestisci i tuoi piani</a>
+  </div>
+</section>
+{% endblock %}

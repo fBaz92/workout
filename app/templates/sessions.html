@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Sessioni • Workout Tracker{% endblock %}
+{% block head_scripts %}
+<script defer src="{{ url_for('static', filename='js/sessions.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>Sessioni</h1>
+      <p class="muted">Storico allenamenti, ripresa e modifiche rapide.</p>
+    </div>
+    <div class="page-toolbar">
+      <label>Filtro stato
+        <select id="session-filter">
+          <option value="all">Tutte</option>
+          <option value="in_progress">In corso</option>
+          <option value="draft">Bozze</option>
+          <option value="completed">Completate</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div id="session-history" class="data-table"></div>
+</section>
+
+<section class="card responsive-grid" id="session-detail-panel">
+  <div>
+    <h2>Dettaglio sessione</h2>
+    <div id="session-detail" class="session-detail muted">
+      Seleziona una sessione dalla tabella per visualizzarne i set.
+    </div>
+  </div>
+  <div>
+    <h2>Azioni</h2>
+    <form id="session-edit-form" class="stacked-form">
+      <input type="hidden" name="session_id">
+      <label>Titolo
+        <input type="text" name="title" placeholder="Nome descrittivo">
+      </label>
+      <label>Note
+        <textarea name="notes" rows="4" placeholder="Focus, feedback o modifiche"></textarea>
+      </label>
+      <div class="builder-actions">
+        <button type="button" class="btn ghost" data-action="resume">Riprendi</button>
+        <button type="button" class="btn primary" data-action="complete">Completa</button>
+        <button type="submit" class="btn">Salva note</button>
+      </div>
+      <button type="button" class="btn ghost" data-action="delete">Elimina sessione</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

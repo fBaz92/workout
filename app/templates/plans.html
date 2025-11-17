@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Piani • Workout Tracker{% endblock %}
+{% block head_scripts %}
+<script defer src="{{ url_for('static', filename='js/plans.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>Piani di allenamento</h1>
+      <p class="muted">Crea, duplica e modifica i blueprint delle tue giornate.</p>
+    </div>
+    <div class="page-toolbar">
+      <button class="btn primary" id="plan-new">Nuovo piano</button>
+    </div>
+  </header>
+  <div id="plan-list-manage" class="plan-list"></div>
+</section>
+
+<section class="card builder hidden" id="plan-editor">
+  <header class="card-header">
+    <div>
+      <h2 id="plan-editor-title">Nuovo piano</h2>
+      <p class="muted">Definisci le giornate e trascina gli esercizi preferiti.</p>
+    </div>
+    <button class="btn ghost" id="plan-cancel">Chiudi</button>
+  </header>
+  <form id="plan-editor-form">
+    <input type="hidden" name="plan_id">
+    <div class="field-row">
+      <label>Nome piano
+        <input type="text" name="title" required placeholder="Upper / Lower">
+      </label>
+      <label>Obiettivo
+        <input type="text" name="goal" placeholder="ipertrofia, forza...">
+      </label>
+      <label>Attivo
+        <select name="is_active">
+          <option value="true">Attivo</option>
+          <option value="false">Archiviato</option>
+        </select>
+      </label>
+    </div>
+    <div class="field-row">
+      <label>Trainer / Coach
+        <input type="text" name="trainer_name" placeholder="Mario Rossi">
+      </label>
+      <label>Data di inizio
+        <input type="date" name="start_date">
+      </label>
+    </div>
+    <label>Note generali
+      <textarea name="notes" rows="3" placeholder="Istruzioni particolari o alimentazione"></textarea>
+    </label>
+    <div class="builder-days" id="manage-builder-days"></div>
+    <div class="builder-actions">
+      <button type="button" class="btn ghost" data-action="add-day">Aggiungi giornata</button>
+      <button type="submit" class="btn primary">Salva piano</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

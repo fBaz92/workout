@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard • Workout Tracker{% endblock %}
+{% block head_scripts %}
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script defer src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+{% block content %}
+<div id="app-data"
+     data-plans='{{ plans|tojson }}'
+     data-sessions='{{ sessions|tojson }}'
+     data-stats='{{ stats|tojson }}'
+     data-recovery-hours='{{ suggestion_hours }}'></div>
+
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>Piani attivi</h1>
+      <p class="muted">Panoramica veloce dei tuoi programmi. Gestiscili nella pagina dedicata.</p>
+    </div>
+    <a class="btn ghost" href="{{ url_for('main.plans_page') }}">Gestisci piani</a>
+  </header>
+  <div class="plan-list" id="plan-list"></div>
+</section>
+
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h2>Sessioni di allenamento</h2>
+      <p class="muted">Riprendi una sessione iniziata entro {{ suggestion_hours }} ore.</p>
+    </div>
+    <form id="start-session-form" class="inline-form">
+      <select name="day_id" required>
+        <option value="">Avvia nuova sessione...</option>
+      </select>
+      <button class="btn primary" type="submit">Avvia</button>
+    </form>
+  </header>
+  <div id="session-list" class="session-list"></div>
+</section>
+
+<section class="card responsive-grid">
+  <div>
+    <h3>Progressi del peso corporeo</h3>
+    <form id="weight-form" class="inline-form">
+      <input type="number" name="weight" min="20" step="0.1" placeholder="Peso odierno (kg)" required>
+      <button class="btn primary" type="submit">Registra</button>
+    </form>
+    <canvas id="body-weight-chart" height="200"></canvas>
+  </div>
+  <div>
+    <h3>Massimali e volume</h3>
+    <canvas id="pr-chart" height="200"></canvas>
+    <canvas id="volume-chart" height="200"></canvas>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Workout Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/exercise_picker.js') }}"></script>
+    {% block head_scripts %}{% endblock %}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="branding">
+        <span class="app-name">Workout Tracker</span>
+        <small class="tagline">Programma, traccia e migliora</small>
+      </div>
+      {% if current_user.is_authenticated %}
+      <nav class="main-nav">
+        <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('main.plans_page') }}">Piani</a>
+        <a href="{{ url_for('main.exercises_page') }}">Esercizi</a>
+        <a href="{{ url_for('main.sessions_page') }}">Sessioni</a>
+        <a href="{{ url_for('main.download_report') }}" class="btn ghost small">Report</a>
+        <a href="{{ url_for('auth.logout') }}" class="btn small">Logout</a>
+      </nav>
+      {% endif %}
+    </header>
+    <main class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <p>© {{ current_year or 2024 }} Workout Tracker</p>
+    </footer>
+  </body>
+</html>

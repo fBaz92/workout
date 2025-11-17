@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}{{ plan.title }} • Workout Tracker{% endblock %}
+{% block head_scripts %}
+<script defer src="{{ url_for('static', filename='js/plan_detail.js') }}"></script>
+{% endblock %}
+{% block content %}
+<div id="plan-data" data-plan='{{ plan|tojson }}'></div>
+
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h1>{{ plan.title }}</h1>
+      <p class="muted">Blueprint di allenamento personalizzato.</p>
+    </div>
+    <div class="page-toolbar">
+      <a class="btn ghost" href="{{ url_for('main.plans_page') }}">Torna alla lista</a>
+    </div>
+  </header>
+  <dl class="plan-summary">
+    <div>
+      <dt>Coach</dt>
+      <dd>{{ plan.trainer_name or "—" }}</dd>
+    </div>
+    <div>
+      <dt>Data di inizio</dt>
+      <dd>{{ plan.start_date or "—" }}</dd>
+    </div>
+    <div>
+      <dt>Obiettivo</dt>
+      <dd>{{ plan.goal or "—" }}</dd>
+    </div>
+    <div>
+      <dt>Note</dt>
+      <dd>{{ plan.notes or "—" }}</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="card">
+  <h2>Statistiche piano</h2>
+  <p class="muted">Tieniti aggiornato su come stai usando questo piano.</p>
+  <div class="responsive-grid">
+    <div class="stat-card">
+      <strong>{{ stats.total_sessions }}</strong>
+      <span>Sessioni loggate</span>
+    </div>
+    <div class="stat-card">
+      <strong>{{ stats.days_active }}</strong>
+      <span>Giorni attivi</span>
+    </div>
+  </div>
+  <div class="data-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Giornata</th>
+          <th>Sessioni</th>
+          <th>Ultima sessione</th>
+          <th>Volume migliore (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for day in stats.day_stats %}
+        <tr>
+          <td>{{ day.title }}</td>
+          <td>{{ day.sessions_count }}</td>
+          <td>{{ day.last_session_at or "—" }}</td>
+          <td>{{ "%.1f"|format(day.best_volume or 0) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card builder" id="plan-detail-editor">
+  <header class="card-header">
+    <div>
+      <h2>Modifica piano</h2>
+      <p class="muted">Aggiungi giornate e organizza gli esercizi direttamente da qui.</p>
+    </div>
+  </header>
+  <div id="plan-detail-status" class="status-banner muted">Apporta modifiche e salva.</div>
+  <form id="plan-detail-form">
+    <div class="field-row">
+      <label>Nome piano
+        <input type="text" name="title" required>
+      </label>
+      <label>Obiettivo
+        <input type="text" name="goal">
+      </label>
+      <label>Coach
+        <input type="text" name="trainer_name">
+      </label>
+    </div>
+    <div class="field-row">
+      <label>Data di inizio
+        <input type="date" name="start_date">
+      </label>
+      <label>Note
+        <input type="text" name="notes" placeholder="Indicazioni generali">
+      </label>
+      <label>Stato
+        <select name="is_active">
+          <option value="true">Attivo</option>
+          <option value="false">Archiviato</option>
+        </select>
+      </label>
+    </div>
+    <div class="builder-days" id="detail-builder-days"></div>
+    <div class="builder-actions">
+      <button type="button" class="btn ghost" data-action="add-day">Aggiungi giornata</button>
+      <button type="submit" class="btn primary">Salva piano</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
